@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Envi — Software de gestión para empresas argentinas</title>
+<meta name="description" content="Controlá ventas, stock y facturación desde una plataforma simple, rápida y pensada para empresas argentinas. Hablá con un especialista hoy.">
+<meta property="og:title" content="Envi — Software de gestión para tu negocio">
+<meta property="og:description" content="Centralizá tu operación y ganá control real de tu negocio desde el día 1.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../design%20system/Envi%20Design%20System/assets/favicon-32x32.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous">
+<style>
+/* ── FONTS ── */
+@font-face{font-family:'MADE Outer Sans';src:url("../design system/Envi Design System/assets/fonts/MADE_Outer_Sans_Light.otf") format('opentype');font-weight:300;font-display:swap}
+@font-face{font-family:'MADE Outer Sans';src:url("../design system/Envi Design System/assets/fonts/MADE_Outer_Sans_Regular.otf") format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'MADE Outer Sans';src:url("../design system/Envi Design System/assets/fonts/MADE_Outer_Sans_Medium.otf") format('opentype');font-weight:500;font-display:swap}
+@font-face{font-family:'MADE Outer Sans';src:url("../design system/Envi Design System/assets/fonts/MADE_Outer_Sans_Bold.otf") format('opentype');font-weight:700;font-display:swap}
+@font-face{font-family:'MADE Outer Sans';src:url("../design system/Envi Design System/assets/fonts/MADE_Outer_Sans_Black.otf") format('opentype');font-weight:900;font-display:swap}
+
+/* ── TOKENS ── */
+:root{
+  --cyan:#00afcc; --cyan-h:#0496b0;
+  --yellow:#eddd48; --yellow-h:#e8d11f;
+  --blue:#305bab; --ink:#22223c;
+  --success:#74a42b; --error:#d24545;
+  --navy:#21213b; --navy-l:#2d2d52; --navy-ll:#363660;
+  --night-0:#0a0e23; --night-1:#131938;
+  --w100:rgba(255,255,255,1); --w75:rgba(255,255,255,.75);
+  --w55:rgba(255,255,255,.55); --w28:rgba(255,255,255,.28);
+  --border:rgba(255,255,255,.08); --border-b:rgba(255,255,255,.12);
+  --card-bg:rgba(255,255,255,.04); --card-bd:rgba(255,255,255,.09);
+  --glass-bg:rgba(15,20,45,.75); --glass-bd:rgba(0,175,204,.8);
+  --focus:rgba(0,175,204,.35);
+  --grad-hero:linear-gradient(135deg,#0a0e23 0%,#0a0e23 60%,#131938 100%);
+  --grad-icon:linear-gradient(135deg,#00afcc,#305bab);
+  --sh-glass:0 20px 40px rgba(0,0,0,.4);
+  --sh-cta:0 4px 18px rgba(237,221,72,.35),0 1px 4px rgba(0,0,0,.2);
+  --sh-cta-h:0 8px 28px rgba(237,221,72,.5),0 2px 8px rgba(0,0,0,.3);
+  --sh-cyan:0 4px 18px rgba(0,175,204,.35),0 1px 4px rgba(0,0,0,.2);
+  --sh-card-h:0 8px 24px rgba(0,0,0,.25);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --sec-y:clamp(3rem,6vw,6rem);
+  --cw:1280px;
+}
+
+/* ── RESET ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'MADE Outer Sans','Segoe UI',system-ui,sans-serif;background:var(--navy);color:var(--w100);font-size:1rem;line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh}
+
+/* ── LAYOUT ── */
+.wrap{max-width:var(--cw);margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+section{padding:var(--sec-y) 0}
+.sec-alt{background:rgba(255,255,255,.018);border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05)}
+
+/* ── TYPOGRAPHY ── */
+h2{font-size:clamp(1.6rem,2.8vw,2.5rem);font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:1.12;color:var(--w100)}
+.sec-head{text-align:center;margin-bottom:3rem}
+.sec-sub{font-size:clamp(.9rem,1.2vw,1rem);color:var(--w75);max-width:520px;margin:.75rem auto 0;line-height:1.65}
+.envi-rule{display:block;width:3.5rem;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--yellow),transparent);margin:1rem auto 0}
+.eyebrow{display:inline-block;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;padding:.25rem .85rem;border-radius:9999px;margin-bottom:1rem}
+.ey-yellow{background:var(--yellow);color:var(--ink)}
+.ey-cyan{background:rgba(0,175,204,.15);color:var(--cyan);border:1px solid rgba(0,175,204,.3)}
+.sec-tag{display:inline-block;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--ink);background:var(--yellow);padding:.18rem .6rem;border-radius:4px;margin-bottom:.75rem}
+
+/* ── BUTTONS ── */
+.btn-cta{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-family:inherit;font-size:1rem;font-weight:700;background:var(--yellow);color:var(--ink);border:none;border-radius:9999px;padding:.85rem 2rem;cursor:pointer;text-decoration:none;box-shadow:var(--sh-cta);transition:transform .18s var(--ease-spring),box-shadow .18s ease,filter .18s ease;min-height:48px;white-space:nowrap}
+.btn-cta:hover{transform:translateY(-2px) scale(1.03);box-shadow:var(--sh-cta-h);filter:brightness(1.04)}
+.btn-cta:active{transform:translateY(0) scale(.97);box-shadow:var(--sh-cta)}
+.btn-cta:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-family:inherit;font-size:.9rem;font-weight:700;background:var(--cyan);color:var(--ink);border:none;border-radius:9999px;padding:.6rem 1.4rem;cursor:pointer;text-decoration:none;box-shadow:var(--sh-cyan);transition:transform .18s var(--ease-spring),box-shadow .18s ease;min-height:44px;white-space:nowrap}
+.btn-primary:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 24px rgba(0,175,204,.45)}
+.btn-primary:active{transform:translateY(0) scale(.97)}
+.btn-primary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+/* ── NAVBAR ── */
+nav{position:sticky;top:0;z-index:100;background:rgba(33,33,59,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:border-color .2s}
+.nav-in{max-width:var(--cw);margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem);height:68px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo img{height:26px;width:auto}
+.logo-fb{display:flex;align-items:center;gap:8px}
+.logo-mark{width:32px;height:32px;background:var(--cyan);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:var(--ink);flex-shrink:0}
+.logo-name{font-size:1.2rem;font-weight:900;letter-spacing:-.02em;color:var(--w100)}
+
+/* ── HERO ── */
+#hero{position:relative;overflow:hidden;isolation:isolate;background:var(--grad-hero);padding:72px 0 88px}
+.hero-grid{position:absolute;inset:0;z-index:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:60px 60px;-webkit-mask-image:radial-gradient(ellipse at center,black 30%,transparent 75%);mask-image:radial-gradient(ellipse at center,black 30%,transparent 75%)}
+.hero-mesh{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 30% 50%,rgba(0,175,204,.18) 0%,transparent 60%),radial-gradient(ellipse at 75% 40%,rgba(48,91,171,.18) 0%,transparent 55%)}
+.hero-in{position:relative;z-index:10;max-width:var(--cw);margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem);display:grid;grid-template-columns:1fr 440px;gap:52px;align-items:start}
+h1{font-size:clamp(1.8rem,3.5vw,3rem);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:1.04;margin-bottom:1.2rem;color:var(--w100)}
+h1 .accent{color:var(--cyan)}
+.hero-sub{font-size:clamp(.9rem,1.2vw,1.05rem);color:var(--w75);line-height:1.65;margin-bottom:2.25rem;max-width:480px}
+.benefits{display:flex;flex-direction:column;gap:1rem}
+.benefit{display:flex;align-items:flex-start;gap:.85rem}
+.b-icon{width:38px;height:38px;background:rgba(0,175,204,.12);border:1px solid rgba(0,175,204,.25);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--cyan);font-size:15px}
+.b-label{font-size:.88rem;font-weight:700;color:var(--w100);margin-bottom:.1rem}
+.b-desc{font-size:.78rem;color:var(--w55);line-height:1.5}
+
+/* ── FORM GLASS CARD ── */
+#form-wrap{position:sticky;top:84px}
+.form-glass{background:var(--glass-bg);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--glass-bd);border-radius:1.25rem;padding:1.75rem;box-shadow:var(--sh-glass)}
+.form-title{font-size:1.15rem;font-weight:900;margin-bottom:.3rem;color:var(--w100);letter-spacing:-.01em}
+.form-sub{font-size:.78rem;color:var(--w55);line-height:1.55;margin-bottom:1.1rem}
+
+/* Progress */
+.prog-wrap{margin-bottom:1.2rem}
+.prog-meta{display:flex;justify-content:space-between;margin-bottom:6px}
+.prog-lbl{font-size:.68rem;color:var(--w55);font-weight:500}
+.prog-track{height:4px;background:rgba(255,255,255,.08);border-radius:4px;overflow:visible;position:relative}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--cyan),rgba(0,175,204,.7));border-radius:4px;transition:width .4s var(--ease-out);width:0%;position:relative}
+.prog-fill::after{content:'';position:absolute;right:-4px;top:-4px;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px rgba(0,175,204,.8);transition:opacity .3s}
+
+/* Collapsed */
+.collapsed{background:rgba(0,175,204,.07);border:1px solid rgba(0,175,204,.2);border-radius:8px;padding:.5rem .85rem;margin-bottom:.45rem;display:flex;align-items:center;justify-content:space-between;font-size:.78rem;animation:slideUp .2s var(--ease-out)}
+.c-left{display:flex;align-items:center;gap:.5rem}
+.c-check{width:17px;height:17px;background:var(--cyan);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:8px;font-weight:900;flex-shrink:0}
+.c-lbl{font-weight:600;color:var(--w100)}
+.c-val{color:var(--w55);margin-left:.2rem}
+.edit-btn{background:none;border:none;color:var(--cyan);font-size:.72rem;font-weight:600;cursor:pointer;text-decoration:underline;padding:.2rem .35rem;border-radius:4px;font-family:inherit}
+.edit-btn:hover{background:rgba(0,175,204,.1)}
+.edit-btn:focus-visible{outline:2px solid var(--focus)}
+
+/* Steps */
+.step{display:none}
+.step.on{display:block;animation:slideUp .22s var(--ease-out)}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.step-q{font-size:.88rem;font-weight:700;margin-bottom:1rem;color:var(--w100)}
+
+/* Chips */
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1rem}
+.chip{background:rgba(255,255,255,.055);border:1.5px solid rgba(255,255,255,.13);border-radius:9px;padding:.52rem .9rem;font-size:.82rem;font-weight:500;color:var(--w100);cursor:pointer;transition:all .13s var(--ease-out);min-height:44px;display:flex;align-items:center;user-select:none;font-family:inherit}
+.chip:hover{background:rgba(0,175,204,.1);border-color:rgba(0,175,204,.4)}
+.chip.sel{background:var(--cyan);border-color:var(--cyan);color:var(--ink);font-weight:700;transform:scale(1.02)}
+.chip-full{width:100%}
+.chip:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.chip-lbl{font-size:.65rem;font-weight:700;color:var(--w55);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.5rem}
+
+/* Inputs */
+.fg{margin-bottom:.85rem}
+.fg.hide{display:none}
+.fg.show-in{animation:slideUp .2s var(--ease-out)}
+label{display:block;font-size:.65rem;font-weight:700;color:var(--w55);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+label .req{color:var(--cyan);margin-left:2px}
+input[type=text],input[type=email],input[type=tel]{width:100%;background:rgba(255,255,255,.055);border:1.5px solid rgba(255,255,255,.13);border-radius:8px;padding:.7rem .85rem;font-size:.92rem;font-family:inherit;color:var(--w100);outline:none;transition:border-color .15s,background .15s,box-shadow .15s;min-height:48px}
+input::placeholder{color:var(--w28)}
+input:focus{border-color:var(--cyan);background:rgba(0,175,204,.07);box-shadow:0 0 0 3px var(--focus)}
+input.has-err{border-color:var(--error)}
+input.has-err:focus{box-shadow:0 0 0 3px rgba(210,69,69,.3)}
+.f-err{font-size:.7rem;color:#ff8a80;margin-top:4px;display:none}
+.f-err.on{display:block}
+.f-help{font-size:.7rem;color:var(--w55);margin-top:3px}
+
+/* Form buttons */
+.btn-cont{width:100%;background:var(--cyan);color:var(--ink);border:none;border-radius:9px;padding:.78rem;font-size:.92rem;font-weight:700;font-family:inherit;cursor:pointer;min-height:48px;margin-top:.5rem;transition:background .15s,transform .15s}
+.btn-cont:hover{background:var(--cyan-h);transform:translateY(-1px)}
+.btn-cont:active{transform:translateY(0)}
+.btn-cont:disabled{opacity:.38;cursor:not-allowed;transform:none}
+.btn-cont:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.btn-submit{width:100%;background:var(--yellow);color:var(--ink);border:none;border-radius:9999px;padding:.95rem 1.5rem;font-size:.95rem;font-weight:700;font-family:inherit;cursor:pointer;min-height:52px;margin-top:.75rem;display:none;align-items:center;justify-content:center;gap:.5rem;box-shadow:var(--sh-cta);transition:all .18s var(--ease-spring)}
+.btn-submit.on{display:flex;animation:slideUp .35s var(--ease-out)}
+.btn-submit:hover{transform:translateY(-2px) scale(1.02);box-shadow:var(--sh-cta-h);filter:brightness(1.04)}
+.btn-submit:active{transform:translateY(0) scale(.97)}
+.btn-submit:focus-visible{outline:3px solid rgba(237,221,72,.5);outline-offset:3px}
+.priv{font-size:.68rem;color:var(--w55);text-align:center;margin-top:.65rem;line-height:1.5;display:none}
+.priv.on{display:block}
+.form-err-banner{background:rgba(210,69,69,.12);border:1px solid rgba(210,69,69,.4);border-radius:8px;padding:.55rem .85rem;font-size:.78rem;color:#ff8a80;margin-top:.65rem;display:none}
+.form-err-banner.on{display:block}
+
+/* Success */
+.success{display:none;text-align:center;padding:1rem 0}
+.success.on{display:block;animation:slideUp .35s var(--ease-out)}
+.s-check{width:60px;height:60px;background:rgba(116,164,43,.12);border:2px solid var(--success);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;color:var(--success);font-size:24px}
+.s-title{font-size:1.15rem;font-weight:900;margin-bottom:.5rem}
+.s-desc{font-size:.82rem;color:var(--w75);line-height:1.6}
+
+/* ── TRUST STRIP ── */
+#trust{padding:1.75rem 0;background:rgba(255,255,255,.02);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.trust-in{max-width:var(--cw);margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem);text-align:center}
+.trust-ey{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--w55);margin-bottom:1.25rem}
+.trust-row{display:flex;align-items:center;justify-content:center;gap:1.75rem;flex-wrap:wrap}
+.trust-logo{background:rgba(255,255,255,.055);border:1px solid var(--card-bd);border-radius:8px;padding:.5rem 1.3rem;font-size:.75rem;color:var(--w55);font-weight:600}
+.trust-sep{width:1px;height:36px;background:var(--border)}
+.trust-metric{text-align:left}
+.trust-metric strong{display:block;font-size:1.35rem;font-weight:900;color:var(--cyan);line-height:1}
+.trust-metric span{font-size:.72rem;color:var(--w55)}
+
+/* ── CARDS ── */
+.grid{display:grid;gap:1rem}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card-bg);border:1px solid var(--card-bd);border-radius:1rem;padding:1.4rem;transition:transform .3s var(--ease-out),border-color .3s,box-shadow .3s,background .3s}
+.card:hover{transform:translateY(-3px);border-color:rgba(237,221,72,.3);box-shadow:var(--sh-card-h);background:rgba(255,255,255,.06)}
+.c-icon{width:42px;height:42px;background:var(--grad-icon);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;color:#fff;font-size:17px;box-shadow:0 4px 12px rgba(0,175,204,.3);flex-shrink:0}
+.c-kicker{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--cyan);margin-bottom:.45rem}
+.c-title{font-size:.92rem;font-weight:700;margin-bottom:.45rem;color:var(--w100)}
+.c-desc{font-size:.8rem;color:var(--w55);line-height:1.6}
+
+/* ── S3 PAIN/SOL ── */
+.ps-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.ps-row:last-child{margin-bottom:0}
+.pain-card{background:rgba(237,221,72,.04);border:1px solid rgba(237,221,72,.15)}
+.sol-card{background:rgba(0,175,204,.04);border:1px solid rgba(0,175,204,.15)}
+.ps-badge{display:inline-block;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:.15rem .55rem;border-radius:4px;margin-bottom:.65rem}
+.badge-pain{color:var(--yellow);background:rgba(237,221,72,.12)}
+.badge-sol{color:var(--cyan);background:rgba(0,175,204,.12)}
+
+/* ── TIMELINE ── */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.timeline::before{content:'';position:absolute;top:24px;left:12.5%;right:12.5%;height:2px;background:linear-gradient(90deg,rgba(0,175,204,.1),rgba(0,175,204,.4),rgba(0,175,204,.1));z-index:0}
+.t-step{text-align:center;padding:0 1rem;position:relative;z-index:1}
+.t-num{width:48px;height:48px;background:var(--navy-ll);border:2px solid var(--cyan);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:900;color:var(--cyan);margin:0 auto 1rem;box-shadow:0 0 16px rgba(0,175,204,.2)}
+.t-title{font-size:.88rem;font-weight:700;margin-bottom:.4rem}
+.t-desc{font-size:.76rem;color:var(--w55);line-height:1.55}
+
+/* ── CTA FINAL ── */
+#cta-final{text-align:center;background:linear-gradient(135deg,rgba(0,175,204,.06),rgba(48,91,171,.06));border-top:1px solid var(--border)}
+.cta-sub{font-size:1rem;color:var(--w75);max-width:520px;margin:1rem auto 2rem;line-height:1.65}
+
+/* ── FOOTER ── */
+footer{padding:1.5rem 0;border-top:1px solid var(--border)}
+.foot-in{max-width:var(--cw);margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem);display:flex;align-items:center;justify-content:space-between}
+.foot-txt{font-size:.75rem;color:var(--w55)}
+.foot-logo img{height:22px;opacity:.7}
+
+/* ── STICKY BAR ── */
+.sticky-bar{display:none;position:fixed;bottom:0;left:0;right:0;background:rgba(33,33,59,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--border);padding:.85rem 1.25rem;z-index:200;align-items:center;justify-content:space-between;gap:.75rem}
+.sticky-txt{font-size:.78rem;font-weight:500;color:var(--w75)}
+.sticky-step{font-size:.68rem;color:var(--w55)}
+.sticky-btn{background:var(--cyan);color:var(--ink);border:none;border-radius:9999px;padding:.55rem 1.1rem;font-size:.8rem;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;flex-shrink:0;min-height:44px}
+
+/* ── ENTRANCE ANIMATIONS ── */
+.fi{opacity:0;transform:translateY(1.5rem);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out)}
+.fi.v{opacity:1;transform:translateY(0)}
+.fi.d1{transition-delay:.1s}.fi.d2{transition-delay:.2s}.fi.d3{transition-delay:.3s}
+.fi.d4{transition-delay:.4s}.fi.d5{transition-delay:.5s}.fi.d6{transition-delay:.6s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .hero-in{grid-template-columns:1fr;gap:2.5rem}
+  #form-wrap{position:static}
+  .hero-sub{max-width:100%}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .timeline{grid-template-columns:repeat(2,1fr);gap:2rem}
+  .timeline::before{display:none}
+}
+@media(max-width:768px){
+  section{padding:3rem 0}
+  #hero{padding:2.5rem 0 3.5rem}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .ps-row{grid-template-columns:1fr}
+  .timeline{grid-template-columns:1fr;gap:1.25rem}
+  .trust-row{gap:1rem}
+  .trust-sep{display:none}
+  .form-glass{border-radius:1rem}
+  .sticky-bar{display:flex}
+  footer{padding-bottom:5rem}
+  .foot-in{flex-direction:column;gap:.75rem;text-align:center}
+  h1{font-size:clamp(1.7rem,6vw,2.4rem)}
+}
+@media(min-width:769px) and (max-width:1024px){.g3{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
+  .fi{opacity:1;transform:none}
+  .btn-cta:hover,.btn-primary:hover,.card:hover{transform:none}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav role="banner">
+  <div class="nav-in">
+    <a class="logo" href="/" aria-label="Inicio Envi">
+      <img src="../design system/Envi Design System/assets/envi-wordmark-light.svg"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+           alt="Envi" height="26">
+      <span class="logo-fb" style="display:none">
+        <span class="logo-mark">E</span>
+        <span class="logo-name">envi</span>
+      </span>
+    </a>
+    <a class="btn-primary" href="#formulario">Hablá con un especialista</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" aria-label="Hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-mesh" aria-hidden="true"></div>
+  <div class="hero-in">
+
+    <!-- Copy -->
+    <div>
+      <div class="fi" style="margin-bottom:1.25rem"><span class="eyebrow ey-yellow">Sistema de Gestión Integral</span></div>
+      <h1 class="fi d1">ORDENÁ VENTAS, STOCK Y <span class="accent">FACTURACIÓN</span> DESDE EL DÍA 1</h1>
+      <p class="hero-sub fi d2">El software de gestión simple, rápido y pensado para empresas argentinas. Centralizá tu operación y ganá control real de tu negocio.</p>
+      <div class="benefits" role="list">
+        <div class="benefit fi d3" role="listitem">
+          <div class="b-icon" aria-hidden="true"><i class="fa-solid fa-headset"></i></div>
+          <div><div class="b-label">Soporte personalizado</div><div class="b-desc">Hablás con personas que conocen tu negocio.</div></div>
+        </div>
+        <div class="benefit fi d4" role="listitem">
+          <div class="b-icon" aria-hidden="true"><i class="fa-solid fa-rocket"></i></div>
+          <div><div class="b-label">Implementación ágil</div><div class="b-desc">Puesta en marcha rápida y acompañada.</div></div>
+        </div>
+        <div class="benefit fi d5" role="listitem">
+          <div class="b-icon" aria-hidden="true"><i class="fa-solid fa-store"></i></div>
+          <div><div class="b-label">Gestión multisucursal</div><div class="b-desc">Controlá todas tus sucursales desde un solo panel.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div id="form-wrap">
+      <div id="formulario" class="form-glass fi d2">
+        <div class="form-title">Hablá con un especialista</div>
+        <p class="form-sub">Dejanos tus datos y un asesor te contacta para mostrarte cómo Envi ordena tu operación. Sin compromiso.</p>
+
+        <div class="prog-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="prog-bar">
+          <div class="prog-meta">
+            <span class="prog-lbl" id="prog-lbl">Paso 1 de 4</span>
+            <span class="prog-lbl" id="prog-pct">0%</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+        </div>
+
+        <div id="summaries"></div>
+
+        <!-- PASO 1 -->
+        <div class="step on" id="step-1">
+          <p class="step-q">¿Cuál es tu rol en la empresa?</p>
+          <div class="chips" role="group" aria-label="Cargo">
+            <button type="button" class="chip" data-v="Dueño/a" onclick="chip1(this)">Dueño/a</button>
+            <button type="button" class="chip" data-v="Gerente" onclick="chip1(this)">Gerente</button>
+            <button type="button" class="chip" data-v="Encargado/a" onclick="chip1(this)">Encargado/a</button>
+            <button type="button" class="chip" data-v="Admin/Finanzas" onclick="chip1(this)">Admin/Finanzas</button>
+            <button type="button" class="chip" data-v="IT" onclick="chip1(this)">IT</button>
+            <button type="button" class="chip" data-v="Otro" onclick="chip1(this)">Otro</button>
+          </div>
+        </div>
+
+        <!-- PASO 2 -->
+        <div class="step" id="step-2">
+          <p class="step-q">¿Cómo te contactamos?</p>
+          <div class="fg" id="fg-nombre">
+            <label for="f-nombre">Nombre y apellido <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="f-nombre" placeholder="Ej. Lucía Fernández" autocomplete="name">
+            <div class="f-err" id="e-nombre" role="alert"></div>
+          </div>
+          <div class="fg hide" id="fg-email">
+            <label for="f-email">Email laboral <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="f-email" placeholder="vos@tuempresa.com" autocomplete="email">
+            <p class="f-help">Usá tu correo de trabajo.</p>
+            <div class="f-err" id="e-email" role="alert"></div>
+          </div>
+          <div class="fg hide" id="fg-tel">
+            <label for="f-tel">Teléfono o WhatsApp <span class="req" aria-hidden="true">*</span></label>
+            <input type="tel" id="f-tel" placeholder="11 2345 6789" autocomplete="tel">
+            <p class="f-help">Te escribimos por acá para coordinar la demo.</p>
+            <div class="f-err" id="e-tel" role="alert"></div>
+          </div>
+          <button type="button" class="btn-cont" id="btn-s2" disabled onclick="step2Next()">Continuar →</button>
+        </div>
+
+        <!-- PASO 3 -->
+        <div class="step" id="step-3">
+          <p class="step-q">Contanos sobre tu empresa</p>
+          <div class="fg">
+            <label for="f-empresa">Nombre de tu empresa <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="f-empresa" placeholder="Ej. Distribuidora del Sur" autocomplete="organization">
+            <div class="f-err" id="e-empresa" role="alert"></div>
+          </div>
+          <div id="g-rubro" style="display:none">
+            <p class="chip-lbl">¿A qué se dedica tu negocio?</p>
+            <div class="chips" role="group" aria-label="Rubro">
+              <button type="button" class="chip" data-v="Minorista" onclick="chipRubro(this)">Minorista</button>
+              <button type="button" class="chip" data-v="Mayorista" onclick="chipRubro(this)">Mayorista</button>
+              <button type="button" class="chip" data-v="Indumentaria" onclick="chipRubro(this)">Indumentaria</button>
+              <button type="button" class="chip" data-v="Ferretería" onclick="chipRubro(this)">Ferretería</button>
+              <button type="button" class="chip" data-v="Supermercado" onclick="chipRubro(this)">Supermercado</button>
+              <button type="button" class="chip" data-v="Gastronomía" onclick="chipRubro(this)">Gastronomía</button>
+              <button type="button" class="chip" data-v="Servicios" onclick="chipRubro(this)">Servicios</button>
+              <button type="button" class="chip" data-v="Otro" onclick="chipRubro(this)">Otro</button>
+            </div>
+          </div>
+          <div id="g-emp" style="display:none">
+            <p class="chip-lbl">¿Cuántas personas trabajan con vos?</p>
+            <div class="chips" role="group" aria-label="Empleados">
+              <button type="button" class="chip" data-v="1-5" onclick="chipEmp(this)">1-5</button>
+              <button type="button" class="chip" data-v="6-20" onclick="chipEmp(this)">6-20</button>
+              <button type="button" class="chip" data-v="21-50" onclick="chipEmp(this)">21-50</button>
+              <button type="button" class="chip" data-v="51-200" onclick="chipEmp(this)">51-200</button>
+              <button type="button" class="chip" data-v="+200" onclick="chipEmp(this)">+200</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PASO 4 -->
+        <div class="step" id="step-4">
+          <p class="step-q">Dos últimas preguntas y listo</p>
+          <div id="g-suc">
+            <p class="chip-lbl">¿Cuántas sucursales tenés?</p>
+            <div class="chips" role="group" aria-label="Sucursales">
+              <button type="button" class="chip" data-v="1" onclick="chipSuc(this)">1</button>
+              <button type="button" class="chip" data-v="2-3" onclick="chipSuc(this)">2-3</button>
+              <button type="button" class="chip" data-v="4-10" onclick="chipSuc(this)">4-10</button>
+              <button type="button" class="chip" data-v="+10" onclick="chipSuc(this)">+10</button>
+            </div>
+          </div>
+          <div id="g-sis" style="display:none">
+            <p class="chip-lbl">¿Usás algún sistema de gestión hoy?</p>
+            <div class="chips" role="group" aria-label="Sistema actual">
+              <button type="button" class="chip chip-full" data-v="No, uso planillas" onclick="chipSis(this)">No, uso planillas</button>
+              <button type="button" class="chip chip-full" data-v="Sí, pero es chico" onclick="chipSis(this)">Sí, pero es chico</button>
+              <button type="button" class="chip chip-full" data-v="Sí, pero son varios separados" onclick="chipSis(this)">Sí, pero son varios separados</button>
+              <button type="button" class="chip chip-full" data-v="Sí, y estamos conformes" onclick="chipSis(this)">Sí, y estamos conformes</button>
+            </div>
+          </div>
+          <button type="button" class="btn-submit" id="btn-sub" onclick="submitForm()">
+            Quiero que me contacte un asesor <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+          <p class="priv" id="priv">Tus datos serán utilizados únicamente para contactarte y evaluar cómo Envi puede ayudarte.</p>
+          <div class="form-err-banner" id="form-err" role="alert">Hubo un error al enviar. Revisá tu conexión e intentá de nuevo.</div>
+        </div>
+
+        <!-- ÉXITO -->
+        <div class="success" id="form-ok" role="status" aria-live="polite">
+          <div class="s-check" aria-hidden="true"><i class="fa-solid fa-check"></i></div>
+          <p class="s-title" id="ok-name">¡Listo!</p>
+          <p class="s-desc">Un asesor de Envi te va a contactar dentro de las próximas 24 horas hábiles al teléfono o email que nos dejaste.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div id="trust" role="region" aria-label="Prueba social">
+  <div class="trust-in">
+    <p class="trust-ey">Empresas argentinas que ya ordenan su gestión con Envi</p>
+    <div class="trust-row">
+      <div class="trust-logo">Empresa A</div>
+      <div class="trust-logo">Empresa B</div>
+      <div class="trust-logo">Empresa C</div>
+      <div class="trust-sep" aria-hidden="true"></div>
+      <div class="trust-metric"><strong>+350</strong><span>clientes activos</span></div>
+      <div class="trust-metric"><strong>+5 años</strong><span>en el mercado</span></div>
+      <div class="trust-metric"><strong>24/7</strong><span>soporte en español</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- S2 IDENTIFICACIÓN -->
+<section id="identificacion" class="sec-alt" aria-labelledby="s2h">
+  <div class="wrap">
+    <div class="sec-head fi">
+      <span class="sec-tag">Para vos</span>
+      <h2 id="s2h">¿Para quién es Envi?</h2>
+      <p class="sec-sub">Si tu operación crece más rápido que tu orden, Envi es para vos.</p>
+      <span class="envi-rule" aria-hidden="true"></span>
+    </div>
+    <div class="grid g4">
+      <div class="card fi d1"><div class="c-icon" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></div><div class="c-title">Comercios en crecimiento</div><div class="c-desc">Profesionalizá tu negocio desde un solo lugar.</div></div>
+      <div class="card fi d2"><div class="c-icon" aria-hidden="true"><i class="fa-solid fa-store"></i></div><div class="c-title">Empresas con múltiples sucursales</div><div class="c-desc">Centralizá toda tu información y gestioná en tiempo real.</div></div>
+      <div class="card fi d3"><div class="c-icon" aria-hidden="true"><i class="fa-solid fa-boxes-stacked"></i></div><div class="c-title">Negocios con alto movimiento de stock</div><div class="c-desc">Evitá faltantes, errores y pérdidas de mercadería.</div></div>
+      <div class="card fi d4"><div class="c-icon" aria-hidden="true"><i class="fa-solid fa-sitemap"></i></div><div class="c-title">Empresas que crecieron desordenadas</div><div class="c-desc">Unificá tu operación en un único sistema.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- S3 PROBLEMA/SOLUCIÓN -->
+<section id="problema" aria-labelledby="s3h">
+  <div class="wrap">
+    <div class="sec-head fi">
+      <h2 id="s3h" style="max-width:680px;margin:0 auto">Si te pasa esto en tu negocio, estás perdiendo tiempo y control.</h2>
+      <span class="envi-rule" aria-hidden="true"></span>
+    </div>
+    <div class="ps-row fi">
+      <div class="card pain-card"><span class="ps-badge badge-pain">El problema</span><div class="c-title">No sabés tu stock real</div><div class="c-desc">Comprás de más, vendés lo que no hay y perdés plata en el medio.</div></div>
+      <div class="card sol-card"><span class="ps-badge badge-sol">La solución</span><div class="c-title">Stock automático en tiempo real</div><div class="c-desc">Cada venta y compra actualiza tu inventario al instante.</div></div>
+    </div>
+    <div class="ps-row fi d1">
+      <div class="card pain-card"><span class="ps-badge badge-pain">El problema</span><div class="c-title">Tu información está dispersa</div><div class="c-desc">Datos en planillas, cuadernos y cabezas distintas. Nada cierra.</div></div>
+      <div class="card sol-card"><span class="ps-badge badge-sol">La solución</span><div class="c-title">Operación centralizada</div><div class="c-desc">Ventas, stock y caja en un solo sistema, siempre al día.</div></div>
+    </div>
+    <div class="ps-row fi d2">
+      <div class="card pain-card"><span class="ps-badge badge-pain">El problema</span><div class="c-title">Demasiadas tareas manuales</div><div class="c-desc">Cargás y reconciliás a mano lo que el sistema podría resolver solo.</div></div>
+      <div class="card sol-card"><span class="ps-badge badge-sol">La solución</span><div class="c-title">Procesos automatizados</div><div class="c-desc">Envi hace el trabajo repetitivo y vos te enfocás en vender.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- S4 DIFERENCIACIÓN -->
+<section id="diferenciacion" class="sec-alt" aria-labelledby="s4h">
+  <div class="wrap">
+    <div class="sec-head fi">
+      <span class="sec-tag">Por qué Envi</span>
+      <h2 id="s4h">¿Por qué elegir Envi?</h2>
+      <span class="envi-rule" aria-hidden="true"></span>
+    </div>
+    <div class="grid g4">
+      <div class="card fi d1"><div class="c-icon" aria-hidden="true"><i class="fa-solid fa-flag"></i></div><div class="c-title">Pensado para empresas argentinas</div><div class="c-desc">Facturación electrónica con ARCA y todo lo que tu operación local necesita.</div></div>
+      <div class="card fi d2"><div class="c-icon" aria-hidden="true"><i class="fa-solid fa-users"></i></div><div class="c-title">Implementación acompañada</div><div class="c-desc">Te ayudamos a poner Envi en marcha y a migrar tus datos.</div></div>
+      <div class="card fi d3"><div class="c-icon" aria-hidden="true"><i class="fa-solid fa-circle-check"></i></div><div class="c-title">Sistema intuitivo</div><div class="c-desc">Tu equipo lo entiende rápido, sin capacitaciones eternas.</div></div>
+      <div class="card fi d4"><div class="c-icon" aria-hidden="true"><i class="fa-solid fa-arrows-up-to-line"></i></div><div class="c-title">Escalable</div><div class="c-desc">Sumá sucursales, usuarios y operaciones sin cambiar de sistema.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- S5 BENEFICIOS -->
+<section id="beneficios" aria-labelledby="s5h">
+  <div class="wrap">
+    <div class="sec-head fi">
+      <h2 id="s5h">Todo lo que tu negocio necesita, en un solo sistema.</h2>
+      <span class="envi-rule" aria-hidden="true"></span>
+    </div>
+    <div class="grid g3">
+      <div class="card fi d1"><div class="c-icon" aria-hidden="true"><i class="fa-solid fa-cash-register"></i></div><div class="c-kicker">Ventas ordenadas</div><div class="c-title">Gestioná tus ventas</div><div class="c-desc">Registrá y seguí cada venta sin perder el control.</div></div>
+      <div class="card fi d2"><div class="c-icon" aria-hidden="true"><i class="fa-solid fa-file-invoice"></i></div><div class="c-kicker">Facturación automática</div><div class="c-title">Emití facturas con ARCA</div><div class="c-desc">Facturá en regla y al instante, sin pasar a otra herramienta.</div></div>
+      <div class="card fi d3"><div class="c-icon" aria-hidden="true"><i class="fa-solid fa-barcode"></i></div><div class="c-kicker">Stock al día</div><div class="c-title">Visualizá tu stock en tiempo real</div><div class="c-desc">Sabé qué tenés, qué falta y qué se mueve, siempre actualizado.</div></div>
+      <div class="card fi d4"><div class="c-icon" aria-hidden="true"><i class="fa-solid fa-sack-dollar"></i></div><div class="c-kicker">Tesorería organizada</div><div class="c-title">Gestioná tu tesorería</div><div class="c-desc">Controlá ingresos, egresos y caja de todas tus sucursales.</div></div>
+      <div class="card fi d5"><div class="c-icon" aria-hidden="true"><i class="fa-solid fa-map-location-dot"></i></div><div class="c-kicker">Manejo multisucursal</div><div class="c-title">Gestioná múltiples sucursales</div><div class="c-desc">Operá todas tus sucursales desde un único panel.</div></div>
+      <div class="card fi d6"><div class="c-icon" aria-hidden="true"><i class="fa-solid fa-handshake"></i></div><div class="c-kicker">Cuentas al día</div><div class="c-title">Cuentas corrientes actualizadas</div><div class="c-desc">Registrá clientes y proveedores y manejá cuentas corrientes.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- S6 PROCESO -->
+<section id="proceso" class="sec-alt" aria-labelledby="s6h">
+  <div class="wrap">
+    <div class="sec-head fi">
+      <span class="sec-tag">El proceso</span>
+      <h2 id="s6h">¿Qué pasa después de que dejás tus datos?</h2>
+      <span class="envi-rule" aria-hidden="true"></span>
+    </div>
+    <div class="timeline" role="list">
+      <div class="t-step fi d1" role="listitem"><div class="t-num" aria-hidden="true">1</div><div class="t-title">Completás el formulario</div><div class="t-desc">Nos contás cómo trabajás hoy. Solo te lleva un par de minutos.</div></div>
+      <div class="t-step fi d2" role="listitem"><div class="t-num" aria-hidden="true">2</div><div class="t-title">Analizamos tu caso</div><div class="t-desc">Revisamos cómo Envi se adapta a tu rubro y tu operación.</div></div>
+      <div class="t-step fi d3" role="listitem"><div class="t-num" aria-hidden="true">3</div><div class="t-title">Un asesor te contacta</div><div class="t-desc">Coordinamos juntos el día y la hora de tu demo.</div></div>
+      <div class="t-step fi d4" role="listitem"><div class="t-num" aria-hidden="true">4</div><div class="t-title">Conocés Envi en acción</div><div class="t-desc">Te mostramos cómo funcionaría dentro de tu negocio, con tus procesos.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- S7 CTA FINAL -->
+<section id="cta-final" aria-labelledby="s7h">
+  <div class="wrap fi">
+    <span class="sec-tag">Empezá hoy</span>
+    <h2 id="s7h" style="max-width:580px;margin:.75rem auto 0">Empezá a ordenar y profesionalizar la gestión de tu negocio</h2>
+    <p class="cta-sub">Conocé cómo Envi puede ayudarte a centralizar procesos, ganar control y hacer crecer tu empresa.</p>
+    <a class="btn-cta" href="#formulario">Quiero que me contacte un asesor <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-in">
+    <div class="foot-logo">
+      <img src="../design system/Envi Design System/assets/envi-wordmark-light.svg"
+           onerror="this.outerHTML='<span style=\'font-size:.85rem;font-weight:900;color:rgba(255,255,255,.5)\'>envi</span>'"
+           alt="Envi">
+    </div>
+    <p class="foot-txt">© 2026 Envi — QuantiCore. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<!-- STICKY BAR (mobile) -->
+<div class="sticky-bar" id="sticky-bar" role="complementary" aria-label="Acceso rápido al formulario">
+  <div>
+    <div class="sticky-txt">Completá tu solicitud</div>
+    <div class="sticky-step" id="sticky-step">Paso 1 de 4</div>
+  </div>
+  <button class="sticky-btn" onclick="scrollToForm()">Ir al formulario →</button>
+</div>
+
+<script>
+// ── STATE ──
+const D={cargo:null,nombre:'',email:'',tel:'',empresa:'',rubro:null,empleados:null,sucursales:null,sistema:null};
+let step=1, started=false;
+
+// ── PROGRESS ──
+function setProgress(n){
+  const pct=Math.round(((n-1)/4)*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-lbl').textContent='Paso '+n+' de 4';
+  document.getElementById('prog-pct').textContent=pct+'%';
+  document.getElementById('prog-bar').setAttribute('aria-valuenow',n-1);
+  document.getElementById('sticky-step').textContent='Paso '+n+' de 4';
+}
+
+// ── SUMMARIES ──
+function renderSums(){
+  const w=document.getElementById('summaries');
+  w.innerHTML='';
+  const rows=[
+    {n:1,lbl:'Paso 1',val:D.cargo},
+    {n:2,lbl:'Paso 2',val:D.nombre?(D.nombre+(D.email?' · '+D.email:'')):null},
+    {n:3,lbl:'Paso 3',val:D.empresa?(D.empresa+(D.rubro?' · '+D.rubro:'')):null},
+  ];
+  rows.forEach(r=>{
+    if(r.n<step&&r.val){
+      const el=document.createElement('div');
+      el.className='collapsed';
+      el.innerHTML=`<div class="c-left"><div class="c-check" aria-hidden="true">✓</div><span class="c-lbl">${r.lbl}</span><span class="c-val">${r.val}</span></div><button class="edit-btn" onclick="editStep(${r.n})" aria-label="Editar ${r.lbl}">Editar</button>`;
+      w.appendChild(el);
+    }
+  });
+}
+
+// ── NAVIGATION ──
+function goStep(n){
+  [1,2,3,4].forEach(i=>{ const s=document.getElementById('step-'+i); if(s) s.classList.remove('on'); });
+  const t=document.getElementById('step-'+n);
+  if(t) t.classList.add('on');
+  step=n;
+  setProgress(n);
+  renderSums();
+  setTimeout(()=>{
+    const f=t&&t.querySelector('button:not(:disabled),input');
+    if(f) f.focus();
+  },240);
+}
+
+function editStep(n){
+  if(n===1){D.cargo=null;unselectAll('step-1');}
+  if(n<=2){D.nombre='';D.email='';D.tel='';}
+  if(n<=3){
+    D.empresa='';D.rubro=null;D.empleados=null;
+    unselectAll('step-3');
+    const gr=document.getElementById('g-rubro'), ge=document.getElementById('g-emp');
+    if(gr) gr.style.display='none';
+    if(ge) ge.style.display='none';
+    const fe=document.getElementById('f-empresa');
+    if(fe) fe.value='';
+  }
+  goStep(n);
+}
+
+function unselectAll(stepId){
+  const el=document.getElementById(stepId);
+  if(el) el.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));
+}
+
+// ── CHIP HANDLERS ──
+function chip1(el){
+  selChip(el,'step-1'); D.cargo=el.dataset.v; started=true;
+  setTimeout(()=>goStep(2),350);
+}
+function chipRubro(el){
+  selChip(el,'g-rubro'); D.rubro=el.dataset.v;
+  setTimeout(()=>revealEl('g-emp'),350);
+}
+function chipEmp(el){
+  selChip(el,'g-emp'); D.empleados=el.dataset.v;
+  setTimeout(()=>goStep(4),350);
+}
+function chipSuc(el){
+  selChip(el,'g-suc'); D.sucursales=el.dataset.v;
+  setTimeout(()=>revealEl('g-sis'),350);
+}
+function chipSis(el){
+  selChip(el,'g-sis'); D.sistema=el.dataset.v;
+  setTimeout(()=>{
+    const b=document.getElementById('btn-sub');
+    const p=document.getElementById('priv');
+    b.classList.add('on'); p.classList.add('on');
+    b.scrollIntoView({behavior:'smooth',block:'nearest'});
+  },350);
+}
+
+function selChip(el,groupId){
+  const g=document.getElementById(groupId)||el.closest('.chips');
+  if(g) g.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+function revealEl(id){
+  const el=document.getElementById(id);
+  if(el){
+    el.style.display='block';
+    el.style.animation='slideUp .22s cubic-bezier(.16,1,.3,1)';
+    const f=el.querySelector('.chip');
+    if(f) setTimeout(()=>f.focus(),230);
+  }
+}
+
+// ── STEP 2 INPUTS ──
+(function initStep2(){
+  const nome=document.getElementById('f-nombre');
+  const eml=document.getElementById('f-email');
+  const tel=document.getElementById('f-tel');
+  if(!nome) return;
+
+  nome.addEventListener('blur',function(){
+    if(this.value.trim()){
+      const fg=document.getElementById('fg-email');
+      fg.classList.remove('hide'); fg.classList.add('show-in');
+      setTimeout(()=>eml.focus(),100);
+    }
+    vField(this);
+  });
+  eml.addEventListener('blur',function(){
+    if(this.value.trim()){
+      const fg=document.getElementById('fg-tel');
+      fg.classList.remove('hide'); fg.classList.add('show-in');
+      setTimeout(()=>tel.focus(),100);
+    }
+    vField(this);
+  });
+  tel.addEventListener('blur',()=>vField(tel));
+  [nome,eml,tel].forEach(i=>i.addEventListener('input',checkS2));
+})();
+
+function checkS2(){
+  const ok=document.getElementById('f-nombre').value.trim()&&
+            document.getElementById('f-email').value.trim()&&
+            document.getElementById('f-tel').value.trim();
+  document.getElementById('btn-s2').disabled=!ok;
+}
+
+function vField(inp){
+  const errEl=document.getElementById('e-'+inp.id.replace('f-',''));
+  if(!errEl) return;
+  let msg='';
+  if(!inp.value.trim()) msg='Completá este dato para que un asesor pueda contactarte.';
+  else if(inp.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value)) msg='Revisá el email: parece que falta algo (ej. vos@empresa.com).';
+  else if(inp.type==='tel'&&inp.value.replace(/\D/g,'').length<6) msg='Ingresá un número donde podamos escribirte.';
+  errEl.textContent=msg; errEl.classList.toggle('on',!!msg);
+  inp.classList.toggle('has-err',!!msg);
+}
+
+function step2Next(){
+  const nome=document.getElementById('f-nombre');
+  const eml=document.getElementById('f-email');
+  const tel=document.getElementById('f-tel');
+  [nome,eml,tel].forEach(i=>vField(i));
+  const bad=[nome,eml,tel].find(i=>!i.value.trim()||i.classList.contains('has-err'));
+  if(bad){bad.focus();return;}
+  D.nombre=nome.value.trim(); D.email=eml.value.trim(); D.tel=tel.value.trim();
+
+  // Reveal rubro after empresa blur in step 3
+  const emp=document.getElementById('f-empresa');
+  if(emp&&!emp._bound){
+    emp._bound=true;
+    emp.addEventListener('blur',function(){
+      if(this.value.trim()){D.empresa=this.value.trim();revealEl('g-rubro');}
+    });
+  }
+  goStep(3);
+}
+
+// ── SUBMIT ──
+async function submitForm(){
+  const btn=document.getElementById('btn-sub');
+  const err=document.getElementById('form-err');
+  btn.disabled=true;
+  btn.innerHTML='<span style="width:16px;height:16px;border:2px solid var(--ink);border-top-color:transparent;border-radius:50%;display:inline-block;animation:spin .7s linear infinite"></span> Enviando...';
+  err.classList.remove('on');
+  try{
+    await new Promise(r=>setTimeout(r,1500)); // replace with real POST
+    showOk();
+  }catch(e){
+    btn.disabled=false;
+    btn.innerHTML='Quiero que me contacte un asesor <i class="fa-solid fa-arrow-right"></i>';
+    err.classList.add('on');
+  }
+}
+
+function showOk(){
+  document.getElementById('summaries').innerHTML='';
+  document.querySelector('.prog-wrap').style.display='none';
+  document.querySelector('.form-sub').style.display='none';
+  [1,2,3,4].forEach(i=>{const s=document.getElementById('step-'+i);if(s)s.classList.remove('on');});
+  if(D.nombre) document.getElementById('ok-name').textContent='¡Listo, '+D.nombre.split(' ')[0]+'!';
+  document.getElementById('form-ok').classList.add('on');
+}
+
+// ── SCROLL REVEAL ──
+function initReveal(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');obs.unobserve(e.target);}});
+  },{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+}
+
+// ── STICKY BAR ──
+function initSticky(){
+  const bar=document.getElementById('sticky-bar');
+  const form=document.getElementById('formulario');
+  window.addEventListener('scroll',()=>{
+    if(!started)return;
+    const r=form.getBoundingClientRect();
+    bar.style.display=(r.bottom<0||r.top>window.innerHeight)&&window.scrollY>200?'flex':'none';
+  },{passive:true});
+}
+
+function scrollToForm(){
+  document.getElementById('formulario').scrollIntoView({behavior:'smooth',block:'nearest'});
+  setTimeout(()=>{const a=document.querySelector('#formulario .step.on .chip,.step.on input');if(a)a.focus();},600);
+}
+
+// ── NAVBAR SCROLL ──
+function initNav(){
+  const nav=document.querySelector('nav');
+  window.addEventListener('scroll',()=>{
+    nav.style.borderBottomColor=window.scrollY>10?'rgba(255,255,255,.12)':'rgba(255,255,255,.08)';
+  },{passive:true});
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded',()=>{
+  initReveal(); initSticky(); initNav(); setProgress(1);
+  // Hero elements appear immediately
+  setTimeout(()=>document.querySelectorAll('#hero .fi').forEach(e=>e.classList.add('v')),80);
+});
+</script>
+</body>
+</html>
